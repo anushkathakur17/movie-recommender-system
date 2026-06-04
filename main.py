@@ -2,6 +2,8 @@ import pickle
 import streamlit as st
 import requests
 import os
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.metrics.pairwise import cosine_similarity
 
 from dotenv import load_dotenv
 
@@ -10,6 +12,7 @@ load_dotenv()
 # Fetch poster from OMDb
 def fetch_poster(movie_title):
     api_key = st.secrets["OMDB_API_KEY"]
+
 
     url = f"https://www.omdbapi.com/?t={movie_title}&apikey={api_key}"
 
@@ -56,7 +59,12 @@ st.header('🎬 Movie Recommender System')
 
 # Load data
 movies = pickle.load(open('movie_list.pkl', 'rb'))
-similarity = pickle.load(open('similarity.pkl', 'rb'))
+
+cv = CountVectorizer(max_features=5000, stop_words='english')
+
+vectors = cv.fit_transform(movies['tags']).toarray()
+
+similarity = cosine_similarity(vectors)
 
 
 # Movie dropdown
