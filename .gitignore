@@ -2,3 +2,4 @@
 .idea/
 similarity.pkl
 __pycache__/
+.env

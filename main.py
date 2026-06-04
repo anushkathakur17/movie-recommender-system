@@ -1,11 +1,15 @@
 import pickle
 import streamlit as st
 import requests
+import os
 
+from dotenv import load_dotenv
+
+load_dotenv()
 
 # Fetch poster from OMDb
 def fetch_poster(movie_title):
-    api_key = "81489231"
+    api_key = st.secrets["OMDB_API_KEY"]
 
     url = f"https://www.omdbapi.com/?t={movie_title}&apikey={api_key}"
 
